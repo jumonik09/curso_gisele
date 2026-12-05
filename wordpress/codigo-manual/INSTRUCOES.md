@@ -1,4 +1,4 @@
-# Trilha da Aquarela no WordPress
+# Aquarela Sem Pressa no WordPress
 
 Crie uma página com o slug `curso-de-aquarela` e use o layout de largura total do Astra. Nas configurações da página, desative o título do tema, pois o HTML já traz o título. Use o cabeçalho e o rodapé do site.
 
@@ -16,12 +16,11 @@ Cole todo o conteúdo de `curso-completo-wordpress.html` em um único bloco HTML
 
 ## Imagens
 
+A textura das manchas ao lado das fotos já está incorporada ao CSS. As fotos da magnólia e da Giselle já usam os endereços da Biblioteca de mídia.
+
 No gerenciador de arquivos da hospedagem, copie os seguintes arquivos de `../trilha-da-aquarela/assets/` para `wp-content/uploads/trilha-da-aquarela/`:
 
-- `aquarela.jpg`
 - `aquarela-passaro.jpg`
-- `giselle.jpg`
-- `faixa-roxa.png`
 - `pincelada-terracota.png`
 
 Se você usar a Biblioteca de mídia e ela gerar outros endereços, atualize os URLs correspondentes no HTML e no CSS. Na instalação via plugin, as imagens já vêm no ZIP.

@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name: Trilha da Aquarela — Giselle Vargas
+ * Plugin Name: Aquarela Sem Pressa — Giselle Vargas
  * Description: Página do curso com o cabeçalho, o rodapé e o menu principal do site.
- * Version: 1.3.2
+ * Version: 1.3.4
  */
 
 defined('ABSPATH') || exit;
 
-const GV_AQUARELA_VERSION = '1.3.2';
+const GV_AQUARELA_VERSION = '1.3.4';
 const GV_AQUARELA_SLUG = 'curso-de-aquarela';
 const GV_AQUARELA_TEMPLATE = 'gv-trilha-da-aquarela.php';
 
@@ -19,7 +19,7 @@ function gv_aquarela_create_page() {
     }
 
     $page_id = wp_insert_post(array(
-        'post_title'    => 'Trilha da Aquarela',
+        'post_title'    => 'Aquarela Sem Pressa',
         'post_name'     => GV_AQUARELA_SLUG,
         'post_type'     => 'page',
         'post_status'   => 'publish',
@@ -32,7 +32,7 @@ function gv_aquarela_create_page() {
 }
 
 add_filter('theme_page_templates', function ($templates) {
-    $templates[GV_AQUARELA_TEMPLATE] = 'Trilha da Aquarela';
+    $templates[GV_AQUARELA_TEMPLATE] = 'Aquarela Sem Pressa';
     return $templates;
 });
 
@@ -76,7 +76,7 @@ add_filter('wp_nav_menu_items', function ($items, $args) {
 
     $current = is_page($page->ID);
     return $items . sprintf(
-        '<li class="menu-item%s"><a class="menu-link" href="%s"%s>Trilha da Aquarela</a></li>',
+        '<li class="menu-item%s"><a class="menu-link" href="%s"%s>Aquarela Sem Pressa</a></li>',
         $current ? ' current-menu-item' : '',
         esc_url($url),
         $current ? ' aria-current="page"' : ''
@@ -88,7 +88,7 @@ add_action('add_meta_boxes_page', function ($page) {
         return;
     }
 
-    add_meta_box('gv-aquarela-preview', 'Vídeo da Trilha da Aquarela', function ($page) {
+    add_meta_box('gv-aquarela-preview', 'Vídeo da Aquarela Sem Pressa', function ($page) {
         wp_nonce_field('gv_aquarela_save_video', 'gv_aquarela_video_nonce');
         $url = get_post_meta($page->ID, 'gv_aquarela_video_url', true);
         echo '<p><label for="gv-aquarela-video-url">URL direta do vídeo (MP4)</label></p>';
